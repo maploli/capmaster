@@ -101,7 +101,7 @@ app.get('/api/stats', async (_req, res) => {
 });
 
 app.post('/api/stand/login', (req, res) => {
-  const pin = String(req.body?.pin || '');
+  const pin = String(req.body?.pin || '').trim();
   if (pin.length !== standPin.length) return res.status(401).json({ error: 'Code incorrect.' });
   if (!crypto.timingSafeEqual(Buffer.from(pin), Buffer.from(standPin))) return res.status(401).json({ error: 'Code incorrect.' });
   res.json({ token: standToken() });
