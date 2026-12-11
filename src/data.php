@@ -1,0 +1,35 @@
+<?php
+$cfg = require __DIR__ . '/config.php';
+return [
+  'facts' => ['devise'=>$cfg['devise'],'inscription'=>$cfg['inscription'],'scolarite'=>$cfg['scolarite'],'date'=>$cfg['date_cle']],
+  'filieres' => [
+    'adm'   => ['Administration et promotion des collectives', "Piloter des projets au service d'une communauté"],
+    'com'   => ['Commerce international et supply chain management', "Faire circuler des produits entre pays"],
+    'cf'    => ['Comptabilité fiscalité', "Maîtriser les chiffres et les règles fiscales"],
+    'cca'   => ['Comptabilité contrôle audit', "Contrôler et rendre les comptes fiables"],
+    'elec'  => ['Électronique automatique approfondie', "Concevoir et automatiser des systèmes"],
+    'enr'   => ['Énergie renouvelable et efficacité énergétique', "Produire une énergie propre et la faire durer"],
+    'cyber' => ['Expert cybersécurité', "Protéger les systèmes et les données"],
+    'jour'  => ['Journalisme média et réseaux sociaux', "Raconter, informer, animer les réseaux"],
+    'mkt'   => ['Marketing digital et e-commerce', "Faire connaître et vendre en ligne"],
+    'droit' => ['Droit', "Connaître les règles et défendre des droits"],
+  ],
+  'questions' => [
+    ['t'=>"Ton moment préféré au travail ?",
+     'a'=>['Convaincre quelqu\'un',['mkt'=>2,'com'=>2,'jour'=>1]],
+     'b'=>['Réparer ou concevoir un système',['elec'=>2,'enr'=>2,'cyber'=>2]]],
+    ['t'=>"Tu es plus fort en…",
+     'a'=>['Chiffres et exactitude',['cf'=>2,'cca'=>2,'com'=>1]],
+     'b'=>['Mots et images',['jour'=>2,'mkt'=>2,'adm'=>1]]],
+    ['t'=>"Tu préfères…",
+     'a'=>['Protéger : règles, données',['droit'=>2,'cyber'=>2,'cca'=>1]],
+     'b'=>['Créer : projets, campagnes',['mkt'=>2,'adm'=>2,'jour'=>1]]],
+    ['t'=>"Ton cadre idéal ?",
+     'a'=>['Sur le terrain',['enr'=>2,'elec'=>1,'com'=>1,'adm'=>1]],
+     'b'=>['Devant l\'écran',['cyber'=>1,'cf'=>1,'cca'=>1,'droit'=>1,'mkt'=>1]]],
+    ['t'=>"Ton horizon ?",
+     'a'=>['Ma commune, ma communauté',['adm'=>2,'enr'=>1,'droit'=>1]],
+     'b'=>['Le monde, l\'import-export',['com'=>2,'mkt'=>1,'jour'=>1]]],
+  ],
+  'freins' => ['temps'=>'Le temps','cout'=>'Le coût','travail'=>'Mon travail','doute'=>'Je doute'],
+];
